@@ -132,9 +132,9 @@ class ReservaModel
 }
 
 
-public function criar($usuario_id, $sala_id, $data_reserva, $hora_inicio, $hora_fim, $observacoes) = '' {
+public function criar($usuario_id, $sala_id, $data_reserva, $hora_inicio, $hora_fim, $observacoes) : void{ 
     $sql = "INSERT INTO reservas (usuario_id, sala_id, data_reserva, hora_inicio, hora_fim, observacoes, status)
-            VALUES (:usuario_id, :sala_id, :data_reserva, :hora_inicio, :hora_fim, :observacoes, 'pendente')";
+            VALUES (:usuario_id, :sala_id, :data_reserva, :hora_inicio, :hora_fim, :observacoes, 'confirmado')";
     
     $stmt = $this->pdo->prepare($sql);
     $stmt->execute([
@@ -145,6 +145,4 @@ public function criar($usuario_id, $sala_id, $data_reserva, $hora_inicio, $hora_
         'hora_fim' => $hora_fim,
         'observacoes' => $observacoes
     ]);
-
-    return $this->pdo->lastInsertId();
 }
