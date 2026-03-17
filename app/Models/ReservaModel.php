@@ -83,7 +83,7 @@ class ReservaModel
     public function salaIdsOcupadasNoHorario($data_reserva, $hora_inicio, $hora_fim) : array {
         $sql = " SELECT DISTINCT sala_id FROM reservas
                  WHERE data_reserva = :data_reserva
-                    AND status IND ('pendente','confirmada')
+                    AND status IN ('pendente','confirmada')
                     AND hora_inicio < :hora_fim
                     AND  hora_fim > :hora_inicio
         
@@ -107,7 +107,7 @@ class ReservaModel
         $sql = " SELECT COUNT(*) FROM reservas
                  WHERE sala_id = :sala_id
                     AND data_reserva = :data_reserva
-                    AND status IND ('pendente','confirmada')
+                    AND status IN ('pendente','confirmada')
                     AND hora_inicio < :hora_fim
                     AND  hora_fim > :hora_inicio
         
@@ -144,7 +144,7 @@ class ReservaModel
             'usuario_id' => $usuario_id,
             'sala_id' => $sala_id,
             'data_reserva' => $data_reserva,
-            'hora_inicio' => $hora_inicio,
+             'hora_inicio' => $hora_inicio,
             'hora_fim' => $hora_fim,
             'observacoes' => $observacoes,
 

@@ -70,7 +70,7 @@ class ReservaController
         // validação de campos vazios
         if($sala_id <= 0 || $data === '' || $hora_inicio === '' || $hora_fim === '') {
             $_SESSION['erro_reserva'] = 'Preencha sala, data e horários.';
-            header('Loation: '. urlIndex() . '?c=minhas-reservas');
+            header('Location: '. urlIndex() . '?c=minhas-reservas');
             exit;
         }
 
@@ -78,16 +78,45 @@ class ReservaController
         $hoje = date('Y-m-d');
         if($data < $hoje) {
             $_SESSION['erro_reserva'] = 'A data da reserva não pode ser no passado.';
-            header('Loation: '. urlIndex() . '?c=minhas-reservas');
+            header('Location: '. urlIndex() . '?c=minhas-reservas');
             exit;
         }
 
         //Validação de horario.
         if($hora_fim <= $hora_inicio) {
             $_SESSION['erro_reserva'] = 'O horário de término  deve ser após o horário de Inicio.';
-            header('Loation: '. urlIndex() . '?c=minhas-reservas');
+            header('Location: '. urlIndex() . '?c=minhas-reservas');
             exit;
         }
+
+        // Instancia do modelo de reserva para validar disponibilidade da sala no horario informado
+        $reservaModel = new ReservaModel();
+
+        // Validação de disponibilidade da sala no horario informado
+        if(!$reservaModel->salasDisponiveis($sala_id, $data, $hora_inicio, $hora_fim)){
+            // A sala não esta disponivel nesse horario
+            $_SESSION['erro_reserva'] = 'A sala selecionada não está disponível nesse horário.';
+            // Redireciona de volta para a tela de minhas reservas com a mensagem de erro
+            header('Location: '. urlIndex() . '?c=minhas-reservas');
+            exit;
+        }
+        try{
+            // Criar a reserva no banco de dados
+            $usuario_id = $_SESSION['usuario_id'];
+            // O status inicial da reserva sempre sera 'confirmada'
+            $reservaModel->criar($usuario_id, $sala_id, $data, $hora_inicio, $hora_fim, $observacoes);
+            // Limpa mensagens de erro anteriores e seta mensagem de sucesso
+            unset($_SESSION['erro_reserva']);
+            $_SESSION['sucesso_reserva'] = 'Reserva criada com sucesso!';
+            // Redireciona de volta para a tela de minhas reservas com a mensagem de sucesso
+            header('Location: '. urlIndex() . '?c=minhas-reservas');
+        } catch (Exception $e) {
+            $_SESSION['erro_reserva'] = 'Ocorreu um erro ao criar a reserva: ' . $e->getMessage();
+        }
+
+         header('Location: '. urlIndex() . '?c=minhas-reservas'); 
+         exit;
+
     }
 
 }
