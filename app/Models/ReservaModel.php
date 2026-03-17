@@ -129,20 +129,29 @@ class ReservaModel
         $count = $stmt->fetchColumn();
         return $count === 0;
     }
+
+    /**
+     * Criar uma Reserva no banco 
+     * Status inicial sempre sera confirmada
+    */
+    public function criar($usuario_id, $sala_id,$data_reserva, $hora_inicio, $hora_fim,
+     $observacoes) :void
+    {
+        $sql = "INSERT INTO reservas ( ususario_id, sala_id,  data_reserva, hora_inicio, hora_fim, observacoes, status)
+                VALUES (:ususario_id, :sala_id,  :data_reserva, :hora_inicio, :hora_fim, :observacoes, 'confirmada')";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([
+            'usuario_id' => $usuario_id,
+            'sala_id' => $sala_id,
+            'data_reserva' => $data_reserva,
+            'hora_inicio' => $hora_inicio,
+            'hora_fim' => $hora_fim,
+            'observacoes' => $observacoes,
+
+        ]);
+    }
+
+
 }
 
 
-public function criar($usuario_id, $sala_id, $data_reserva, $hora_inicio, $hora_fim, $observacoes) : void{ 
-    $sql = "INSERT INTO reservas (usuario_id, sala_id, data_reserva, hora_inicio, hora_fim, observacoes, status)
-            VALUES (:usuario_id, :sala_id, :data_reserva, :hora_inicio, :hora_fim, :observacoes, 'confirmado')";
-    
-    $stmt = $this->pdo->prepare($sql);
-    $stmt->execute([
-        'usuario_id' => $usuario_id,
-        'sala_id' => $sala_id,
-        'data_reserva' => $data_reserva,
-        'hora_inicio' => $hora_inicio,
-        'hora_fim' => $hora_fim,
-        'observacoes' => $observacoes
-    ]);
-}

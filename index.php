@@ -17,6 +17,9 @@ require_once CONFIG_PATH .'/conexao.php';
 //Registra o autoload para carregar Controller e molds automaticamente.
 require_once APP_PATH. '/autoload.php';
 
+// Funções Auxiliares usadas pelas controllers
+require_once APP_PATH .'/helpers.php';
+
 // Lê da URL os parametros  c=controller e Models automatiamente 
 // se não for passado, ele usa o 'mapa' como controller e index como action
 $controllerName = $_GET['c'] ?? 'mapa';
