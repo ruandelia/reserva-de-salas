@@ -3,22 +3,26 @@
 $urlCriarReserva = (BASE_URL === '' ? '' : BASE_URL . '/') . 'index.php?c=reserva&a=criar';
 $urlSalasDisponiveis = (BASE_URL === '' ? '' : BASE_URL . '/') . 'index.php?c=reserva&a=salasDisponiveis';
 $salasModel = isset($salas) ? $salas : [];
-$salaJson = json_encode(array_map(function($s) { return ['id' => $s['id'], 'nome' => $s['nome']]; }, $salasModel));
-
+$salasJson = json_encode(array_map(fn($s) => 
+[
+  'id' => $s['id'], 
+  'nome' => $s['nome']
+], $salasModel));
 
 ?>
+
 <!-- Modal Nova Reserva -->
-<div id="modal-nova-reserva" data-url-salas='<?= $urlSalasDisponiveis?>' class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-nova-reserva-titulo" aria-hidden="true">
+<div id="modal-nova-reserva" data-url-salas="<?= $urlSalasDisponiveis ?>" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-nova-reserva-titulo" aria-hidden="true">
   <div class="modal__overlay" id="fechar-modal-nova-reserva"></div>
   <div class="modal__box">
     <div class="modal__header">
       <h2 id="modal-nova-reserva-titulo" class="modal__titulo">Nova Reserva</h2>
       <button type="button" class="modal__fechar" id="fechar-modal-nova-reserva-btn" aria-label="Fechar">×</button>
     </div>
-    <form class="modal__body" id="form-nova-reserva" action="<?= $urlCriarReserva ?>" method="POST">
+    <form class="modal__body" id="form-nova-reserva" action="<?= $urlCriarReserva ?>" method="post">
       <div class="form-group">
         <label for="nova-reserva-sala">Sala</label>
-        <select id="nova-reserva-sala" name="sala" required data-salas='<?= $salaJson ?>'>
+        <select id="nova-reserva-sala" name="sala" required data-salas="<?= $salasJson ?>">
           <option value="">Selecione data e horário primeiro</option>
         </select>
       </div>
